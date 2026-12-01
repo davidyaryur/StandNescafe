@@ -48,6 +48,7 @@
       height: 100%;
       display: flex;
       flex-direction: row;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bot) 100%);
     }
 
     #viewport {
@@ -71,61 +72,28 @@
       cursor: grabbing;
     }
 
-    /* Floating top-left badge */
-    .hud-header {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      background: rgba(18, 23, 33, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--panel-border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      pointer-events: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
-      max-width: calc(100% - 28px);
-    }
-
-    .hud-header h1 {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      color: #ffffff;
-    }
-
-    .hud-header p {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Floating camera toolbar */
+    /* Fullscreen button in 3D viewport */
     .hud-actions {
       position: absolute;
       bottom: 14px;
       left: 14px;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
       z-index: 5;
     }
 
     .hud-btn {
+      width: 38px;
+      height: 38px;
       background: rgba(18, 23, 33, 0.8);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       color: var(--text-main);
       border: 1px solid var(--panel-border);
-      border-radius: 9px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 600;
+      border-radius: 10px;
+      padding: 0;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
       transition: background 0.15s, border-color 0.15s, transform 0.1s;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
     }
@@ -136,7 +104,7 @@
     }
 
     .hud-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     .hud-btn.active {
@@ -145,15 +113,16 @@
       color: #ffffff;
     }
 
-    .hud-hint {
-      font-size: 11.5px;
-      color: #3d4859;
-      background: rgba(255, 255, 255, 0.68);
-      backdrop-filter: blur(6px);
-      padding: 5px 10px;
-      border-radius: 8px;
-      pointer-events: none;
-      font-weight: 500;
+    .hud-btn .icon-exit-fs {
+      display: none;
+    }
+
+    .hud-btn.active .icon-enter-fs {
+      display: none;
+    }
+
+    .hud-btn.active .icon-exit-fs {
+      display: block;
     }
 
     /* Control Panel */
@@ -546,28 +515,9 @@
         height: auto;
       }
 
-      .hud-header {
-        top: 10px;
-        left: 10px;
-        padding: 7px 11px;
-      }
-
-      .hud-header h1 {
-        font-size: 13.5px;
-      }
-
-      .hud-header p {
-        font-size: 11px;
-      }
-
       .hud-actions {
         bottom: 10px;
         left: 10px;
-        right: 10px;
-      }
-
-      .hud-hint {
-        display: none;
       }
 
       #panel {
@@ -619,21 +569,21 @@
     <div id="viewport">
       <canvas id="glCanvas"></canvas>
 
-      <div class="hud-header">
-        <h1>Estructura Metálica Bisagrada</h1>
-        <p>120 cm ancho × 100 cm alto × 50 cm prof.</p>
-      </div>
-
       <div class="hud-actions">
-        <button type="button" class="hud-btn" id="btnResetCam" title="Restablecer rotación y zoom">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-          Vista inicial
+        <button type="button" class="hud-btn" id="btnFullscreen" title="Pantalla completa" aria-label="Pantalla completa">
+          <svg class="icon-enter-fs" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+            <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+            <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
+            <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+          </svg>
+          <svg class="icon-exit-fs" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3v3a2 2 0 0 1-2 2H3"/>
+            <path d="M21 8h-3a2 2 0 0 1-2-2V3"/>
+            <path d="M3 16h3a2 2 0 0 1 2 2v3"/>
+            <path d="M16 21v-3a2 2 0 0 1 2-2h3"/>
+          </svg>
         </button>
-        <button type="button" class="hud-btn" id="btnColorMode" title="Colorear cada una de las 4 piezas para distinguirlas">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.04-.23-.29-.38-.63-.38-1.02 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"/></svg>
-          Colores por pieza
-        </button>
-        <span class="hud-hint">Arrastra para rotar 3D · Rueda o pellizca para zoom</span>
       </div>
     </div>
 
@@ -1544,8 +1494,7 @@
       presetNorm: document.getElementById("presetNorm"),
       presetMax: document.getElementById("presetMax"),
 
-      btnResetCam: document.getElementById("btnResetCam"),
-      btnColorMode: document.getElementById("btnColorMode"),
+      btnFullscreen: document.getElementById("btnFullscreen"),
       panel: document.getElementById("panel"),
       mobileToggle: document.getElementById("mobileToggle"),
       mobileToggleLabel: document.getElementById("mobileToggleLabel")
@@ -1701,8 +1650,41 @@
       syncVisibilityUI();
     });
 
-    // Camera reset & Color-by-piece mode
-    ui.btnResetCam.addEventListener("click", resetCamera);
+    // Fullscreen toggle (entire application: 3D view + controls panel)
+    function getFullscreenElement() {
+      return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || null;
+    }
+
+    function syncFullscreenUI() {
+      const isFs = Boolean(getFullscreenElement());
+      ui.btnFullscreen.classList.toggle("active", isFs);
+      const label = isFs ? "Salir de pantalla completa" : "Pantalla completa";
+      ui.btnFullscreen.title = label;
+      ui.btnFullscreen.setAttribute("aria-label", label);
+      resizeCanvas();
+    }
+
+    function toggleFullscreen() {
+      if (!getFullscreenElement()) {
+        const root = document.documentElement;
+        const req = root.requestFullscreen || root.webkitRequestFullscreen || root.msRequestFullscreen;
+        if (req) {
+          const p = req.call(root);
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        }
+      } else {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+        if (exit) {
+          const p = exit.call(document);
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        }
+      }
+    }
+
+    ui.btnFullscreen.addEventListener("click", toggleFullscreen);
+    document.addEventListener("fullscreenchange", syncFullscreenUI);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenUI);
+    document.addEventListener("MSFullscreenChange", syncFullscreenUI);
 
     function syncSwatches() {
       const cssColors = state.colorByPart
@@ -1713,12 +1695,6 @@
         el.style.background = cssColors[k] || "#8b97ab";
       });
     }
-
-    ui.btnColorMode.addEventListener("click", () => {
-      state.colorByPart = !state.colorByPart;
-      ui.btnColorMode.classList.toggle("active", state.colorByPart);
-      syncSwatches();
-    });
 
     // Mobile bottom panel expand/collapse
     ui.mobileToggle.addEventListener("click", () => {
