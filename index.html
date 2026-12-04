@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Visor 3D — Estructura Metálica Stand</title>
+  <title>Visor 3D — Stand Metálico con Láminas</title>
   <style>
     :root {
       --bg-top: #eef2f7;
@@ -20,8 +20,10 @@
       --stop-glow: rgba(16, 185, 129, 0.4);
       --c-frontal: #60a5fa;
       --c-mesa: #f59e0b;
+      --c-refuerzos: #fb923c;
       --c-der: #34d399;
       --c-izq: #c084fc;
+      --c-apoyos: #94a3b8;
     }
 
     * {
@@ -504,6 +506,17 @@
       transform: translateX(4px);
     }
 
+    #cardMesa .slider-marks .m-min {
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    #cardMesa .slider-marks .m-norm {
+      left: 50%;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
     /* Responsive Mobile Layout */
     @media (max-width: 820px) {
       #app {
@@ -590,7 +603,7 @@
     <!-- Side / Bottom Control Panel -->
     <aside id="panel">
       <div class="panel-mobile-handle" id="mobileToggle">
-        <span>Controles y bisagras</span>
+        <span>Controles y despiece</span>
         <span class="pill-bar"></span>
         <span id="mobileToggleLabel" style="color:#60a5fa;font-size:11.5px;">Ocultar</span>
       </div>
@@ -604,23 +617,23 @@
           <div class="presets-grid">
             <button type="button" class="preset-btn" data-preset="min" id="presetMin">
               <span>Cerrada</span>
-              <span class="sub">Mínimo (0°)</span>
+              <span class="sub">Plegado</span>
             </button>
             <button type="button" class="preset-btn active-preset" data-preset="norm" id="presetNorm">
               <span>Normal</span>
-              <span class="sub">Recto (90°)</span>
+              <span class="sub">Armado (90°)</span>
             </button>
             <button type="button" class="preset-btn" data-preset="max" id="presetMax">
-              <span>Abierta</span>
-              <span class="sub">Máximo (105°)</span>
+              <span>Explosionado</span>
+              <span class="sub">Separado · 105°</span>
             </button>
           </div>
         </div>
 
-        <!-- Show / Hide 4 Parts -->
+        <!-- Show / Hide 6 Parts -->
         <div>
           <div class="section-title">
-            <span>Partes de la estructura (4)</span>
+            <span>Partes del stand (6)</span>
             <button type="button" class="link-btn" id="btnToggleAllParts">Mostrar todas</button>
           </div>
           <div class="parts-grid">
@@ -629,7 +642,7 @@
               <span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span class="part-info">
                 <div class="part-name"><span class="swatch" data-swatch="frontal" style="background:#8b97ab"></span>Frontal</div>
-                <div class="part-dim">90 × 90 cm</div>
+                <div class="part-dim">700 × 900 × 30 mm</div>
               </span>
             </label>
 
@@ -638,7 +651,7 @@
               <span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span class="part-info">
                 <div class="part-name"><span class="swatch" data-swatch="mesa" style="background:#8b97ab"></span>Mesa</div>
-                <div class="part-dim">90 × 50 cm</div>
+                <div class="part-dim">702 × 502 × 30 mm</div>
               </span>
             </label>
 
@@ -647,7 +660,7 @@
               <span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span class="part-info">
                 <div class="part-name"><span class="swatch" data-swatch="der" style="background:#8b97ab"></span>Lat. derecho</div>
-                <div class="part-dim">90 × 50 cm</div>
+                <div class="part-dim">470 × 900 × 30 mm</div>
               </span>
             </label>
 
@@ -656,39 +669,56 @@
               <span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span class="part-info">
                 <div class="part-name"><span class="swatch" data-swatch="izq" style="background:#8b97ab"></span>Lat. izquierdo</div>
-                <div class="part-dim">100 × 50 cm</div>
+                <div class="part-dim">470 × 900 × 30 mm</div>
+              </span>
+            </label>
+
+            <label class="part-toggle" id="lblPartRefuerzos">
+              <input type="checkbox" id="chkRefuerzos" checked />
+              <span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="part-info">
+                <div class="part-name"><span class="swatch" data-swatch="refuerzos" style="background:#748296"></span>Refuerzos (×2)</div>
+                <div class="part-dim">639 × 79 × 30 mm</div>
+              </span>
+            </label>
+
+            <label class="part-toggle" id="lblPartApoyos">
+              <input type="checkbox" id="chkApoyos" checked />
+              <span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="part-info">
+                <div class="part-name"><span class="swatch" data-swatch="apoyos" style="background:#3d4554"></span>Apoyos (×4)</div>
+                <div class="part-dim">Ø35 × 20.5 mm · Piso</div>
               </span>
             </label>
           </div>
         </div>
 
-        <!-- 3 Hinge Sliders -->
+        <!-- 3 Sliders: Exploded Mesa + 2 Lateral Hinges -->
         <div>
           <div class="section-title">
-            <span>Piezas bisagradas (3 deslizadores)</span>
+            <span>Despiece y bisagras (3 deslizadores)</span>
           </div>
 
           <div class="sliders-stack">
-            <!-- Slider 1: Mesa -->
+            <!-- Slider 1: Mesa y refuerzos (Explosionado) -->
             <div class="slider-card at-stop" id="cardMesa">
               <div class="slider-top">
                 <span class="slider-label">
                   <span class="swatch" data-swatch="mesa" style="background:#8b97ab"></span>
-                  Mesa
+                  Mesa y refuerzos
                 </span>
-                <span class="angle-badge" id="valMesa">90° · Normal</span>
+                <span class="angle-badge" id="valMesa">0% · Armada</span>
               </div>
               <div class="range-wrap">
                 <div class="track-bg">
                   <div class="track-fill" id="fillMesa"></div>
-                  <div class="stop-notch" title="Tope intermedio: posición normal (90°)"></div>
                 </div>
-                <input type="range" class="hinge-slider" id="sldMesa" min="0" max="1000" step="1" value="780" aria-label="Ángulo de bisagra de la mesa" />
+                <input type="range" class="hinge-slider" id="sldMesa" min="0" max="1000" step="1" value="0" aria-label="Separación explosionada de la mesa y los refuerzos" />
               </div>
               <div class="slider-marks">
-                <span class="m-min" data-jump="mesa:min">Cerrada (0°)</span>
-                <span class="m-norm" data-jump="mesa:norm">● 90° Normal</span>
-                <span class="m-max" data-jump="mesa:max">Máx (105°)</span>
+                <span class="m-min" data-jump="mesa:min">● Armada (0%)</span>
+                <span class="m-norm" data-jump="mesa:norm">50%</span>
+                <span class="m-max" data-jump="mesa:max">Separada (100%)</span>
               </div>
             </div>
 
@@ -1116,22 +1146,61 @@
       addExtrudedConvexPolygon(b, [[u1 - t, v0 + t], [u1, v0], [u1, v1], [u1 - t, v1 - t]], w0, w1, map3D, true);
     }
 
-    // Builds 4 corner triangular gussets inside a frame (u0..u1, v0..v1) with tube thickness t
-    function addFourCornerGussets(b, u0, v0, u1, v1, t, leg, wMid, halfThick, map3D) {
-      const ui0 = u0 + t, ui1 = u1 - t;
-      const vi0 = v0 + t, vi1 = v1 - t;
-      const wA = wMid - halfThick, wB = wMid + halfThick;
-
-      addExtrudedConvexPolygon(b, [[ui0, vi0], [ui0 + leg, vi0], [ui0, vi0 + leg]], wA, wB, map3D, true);
-      addExtrudedConvexPolygon(b, [[ui1 - leg, vi0], [ui1, vi0], [ui1, vi0 + leg]], wA, wB, map3D, true);
-      addExtrudedConvexPolygon(b, [[ui0, vi1 - leg], [ui0 + leg, vi1], [ui0, vi1]], wA, wB, map3D, true);
-      addExtrudedConvexPolygon(b, [[ui1, vi1 - leg], [ui1, vi1], [ui1 - leg, vi1]], wA, wB, map3D, true);
+    // Builds a folded sheet-metal cassette/tray panel (outer flat sheet + 4 mitered side walls + 4 mitered inner return lips)
+    function addFlangedSheetPanel(b, u0, v0, u1, v1, sheetThick, flangeDepth, rimWidth, wallThick, map3D) {
+      // 1. Outer flat sheet
+      addExtrudedConvexPolygon(
+        b,
+        [[u0, v0], [u1, v0], [u1, v1], [u0, v1]],
+        flangeDepth - sheetThick,
+        flangeDepth,
+        map3D,
+        true
+      );
+      // 2. 4 mitered perimeter side walls
+      addMiteredRectFrame(b, u0, v0, u1, v1, wallThick, 0, flangeDepth - sheetThick, map3D);
+      // 3. 4 mitered inner return lips
+      addMiteredRectFrame(
+        b,
+        u0 + wallThick, v0 + wallThick,
+        u1 - wallThick, v1 - wallThick,
+        rimWidth - wallThick,
+        0, sheetThick,
+        map3D
+      );
     }
 
-    // Hollow vertical square structural tube (open top & bottom, wall thickness wt)
-    function addHollowVerticalTube(b, x0, x1, z0, z1, y0, y1, wt) {
-      const mapXZ = (u, v, w) => [u, w, v];
-      addMiteredRectFrame(b, x0, z0, x1, z1, wt, y0, y1, mapXZ);
+    // Builds a folded sheet-metal cap/lid tray (top sheet + 4 mitered downward skirts, no bottom return lip)
+    function addCapTrayPanel(b, u0, v0, u1, v1, sheetThick, skirtHeight, wallThick, map3D) {
+      const skirtTop = 0.24;
+      const skirtBot = skirtTop - skirtHeight;
+      // 1. Top flat sheet (ly in [0.06, 0.24])
+      addExtrudedConvexPolygon(
+        b,
+        [[u0, v0], [u1, v0], [u1, v1], [u0, v1]],
+        skirtTop - sheetThick,
+        skirtTop,
+        map3D,
+        true
+      );
+      // 2. 4 mitered downward perimeter skirts (ly in [-2.73, 0.06])
+      addMiteredRectFrame(b, u0, v0, u1, v1, wallThick, skirtBot, skirtTop - sheetThick, map3D);
+    }
+
+    // Builds a removable bent sheet-metal hat/omega-channel reinforcement beam under the Mesa (638 x 79 x 29.7 mm)
+    function addRefuerzoChannel(b, zCenter) {
+      const S = 0.18;
+      const halfX = 31.90;
+      const yTop = 92.05;
+      const yBot = 89.08;
+      // Bottom web
+      addBox(b, -halfX, yBot, zCenter - 1.48, halfX, yBot + S, zCenter + 1.48);
+      // Front & back vertical webs
+      addBox(b, -halfX, yBot + S, zCenter + 1.48 - S, halfX, yTop - S, zCenter + 1.48);
+      addBox(b, -halfX, yBot + S, zCenter - 1.48, halfX, yTop - S, zCenter - 1.48 + S);
+      // Front & back top flanges pressing against underside of Mesa (y = 92.05)
+      addBox(b, -halfX, yTop - S, zCenter + 1.48 - S, halfX, yTop, zCenter + 3.95);
+      addBox(b, -halfX, yTop - S, zCenter - 3.95, halfX, yTop, zCenter - 1.48 + S);
     }
 
     // Cylindrical barrel along an axis
@@ -1142,6 +1211,15 @@
         pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
       }
       addExtrudedConvexPolygon(b, pts, w0, w1, map3D, false);
+    }
+
+    // Builds a leveling foot (APOYO AL PISO: Ø35 x 20.5 mm pad + hex nut + Ø14.8 x 40 mm stem)
+    function addLevelingFoot(b, cx, cz) {
+      const mapXZ_Y = (u, v, w) => [u, w, v];
+      addCylinder(b, cx, cz, 1.60, 0.00, 0.12, 16, mapXZ_Y);
+      addCylinder(b, cx, cz, 1.75, 0.12, 2.05, 16, mapXZ_Y);
+      addCylinder(b, cx, cz, 1.05, 2.25, 2.65, 6, mapXZ_Y);
+      addCylinder(b, cx, cz, 0.74, 2.65, 6.05, 12, mapXZ_Y);
     }
 
     function uploadMesh(b) {
@@ -1167,159 +1245,128 @@
     }
 
     // =========================================================================
-    // 5. CONSTRUCTING THE EXACT 4 HINGED METAL PARTS
+    // 5. CONSTRUCTING SHEET-METAL STAND PARTS (ENSAMLE.pdf REAL DIMENSIONS, cm)
     // =========================================================================
-    const T = 2.5; // 2.5 cm (1" square structural steel profile)
+    const BODY_Y0 = 2.05;
+    const BODY_Y1 = 92.05;
+    const PIVOT_X = 32.03;
+    const PIVOT_Z = -0.78;
+    const LAT_LEN = 46.22;
+    const LAT_THICK = 2.97;
 
-    // --- PART 1: FRONTAL (120 cm x 100 cm) ---
-    // Occupies x in [-60, +60], y in [0, 100], z in [0, +2.5]
+    // --- PART 1: FRONTAL (700 x 900 x 29.7 mm, lámina doblada) ---
+    // Occupies x in [-35.0, +35.0], y in [2.05, 92.05], z in [0.00, +2.97]
     const bFrontal = createBuilder();
     const mapXY = (u, v, w) => [u, v, w];
-    addMiteredRectFrame(bFrontal, -60, 0, 60, 100, T, 0, T, mapXY);
-    // Central vertical post
-    addBox(bFrontal, -T / 2, T, 0, T / 2, 100 - T, T);
-    // 4 inner corner gussets
-    addFourCornerGussets(bFrontal, -60, 0, 60, 100, T, 3.8, T * 0.5, 0.22, mapXY);
+    addFlangedSheetPanel(bFrontal, -35.0, BODY_Y0, 35.0, BODY_Y1, 0.20, 2.97, 2.97, 0.22, mapXY);
     const meshFrontal = uploadMesh(bFrontal);
 
-    // --- PART 2: MESA (120 cm nominal / 113.6 cm interior span x 50 cm depth) ---
-    // Pivot along X axis at (y = 97.5, z = -0.65).
-    // Local coordinates defined at 90° (horizontal):
-    //   lx in [-56.8, +56.8], ly in [0, +2.5], lz in [-50.0, 0]
+    // --- PART 2: MESA REMOVIBLE (702 x 502 x 29.7 mm, tipo tapa/capuchón) ---
+    // Local coords before translating to y = 92.05 (+ explode offset):
+    //   x in [-35.19, +35.19], ly in [-2.73, +0.24], z in [-47.19, +3.16]
     const bMesa = createBuilder();
-    const bMesaHingeFixed = createBuilder();
-    const bMesaHingeMov = createBuilder();
     const mapXZ_Mesa = (u, v, w) => [u, w, v];
-    const mesaHalfW = 56.8;
-    addMiteredRectFrame(bMesa, -mesaHalfW, -50.0, mesaHalfW, 0.0, T, 0, T, mapXZ_Mesa);
-    // Central depth bar (along Z)
-    addBox(bMesa, -T / 2, 0, -50.0 + T, T / 2, T, -T);
-    // Two longitudinal intermediate bars (along X, splitting 50 cm depth in half)
-    addBox(bMesa, -mesaHalfW + T, 0, -25.0 - T / 2, -T / 2, T, -25.0 + T / 2);
-    addBox(bMesa, T / 2, 0, -25.0 - T / 2, mesaHalfW - T, T, -25.0 + T / 2);
-
-    // 2 Horizontal butt hinges connecting Frontal's top bar and Mesa (at x = ±42 cm)
-    const mapYZ_X = (u, v, w) => [w, u, v];
-    [-42, 42].forEach(hx => {
-      const hLen = 8.0;
-      const segLen = hLen / 5;
-      // Fixed leaf under Frontal top bar (world coordinates: y = 97.5, z in [-0.65, 2.1])
-      addBox(bMesaHingeFixed, hx - hLen / 2, 97.22, -0.65, hx + hLen / 2, 97.5, 2.1);
-      // Moving leaf on Mesa (local coordinates relative to pivot (0, 97.5, -0.65))
-      addBox(bMesaHingeMov, hx - hLen / 2, -0.28, -2.4, hx + hLen / 2, 0.0, 0.0);
-      // 5 knuckles along hinge axis
-      for (let k = 0; k < 5; k++) {
-        const xA = hx - hLen / 2 + k * segLen + 0.04;
-        const xB = hx - hLen / 2 + (k + 1) * segLen - 0.04;
-        if (k % 2 === 0) {
-          addCylinder(bMesaHingeFixed, 97.5, -0.65, 0.34, xA, xB, 10, mapYZ_X);
-        } else {
-          addCylinder(bMesaHingeMov, 0, 0, 0.34, xA, xB, 10, mapYZ_X);
-        }
-      }
-    });
+    addCapTrayPanel(bMesa, -35.19, -47.19, 35.19, 3.16, 0.18, 2.97, 0.14, mapXZ_Mesa);
     const meshMesa = uploadMesh(bMesa);
-    const meshMesaHingeFixed = uploadMesh(bMesaHingeFixed);
-    const meshMesaHingeMov = uploadMesh(bMesaHingeMov);
 
-    // --- PART 3: LATERAL DERECHO (100 cm alto x 50 cm ancho) ---
-    // Stationary vertical spacer tube behind Frontal's right post:
-    //   x in [57.5, 60.0], y in [0.15, 99.85], z in [-3.15, -0.65]
-    // Pivot axis along Y at (x = +57.5, z = -3.80)
-    // Swinging frame in local coords at 90°:
-    //   lx in [0, +2.5], ly in [0, 100.0], lz in [-46.85, 0] (reaches z = -50.65, flush with Mesa!)
-    const bDerFixed = createBuilder();
+    // --- PART 2B: 2 REFUERZOS REMOVIBLES (perfiles canal sombrero bajo la mesa) ---
+    const bRefuerzo1 = createBuilder();
+    addRefuerzoChannel(bRefuerzo1, -5.69);
+    const meshRefuerzo1 = uploadMesh(bRefuerzo1);
+
+    const bRefuerzo2 = createBuilder();
+    addRefuerzoChannel(bRefuerzo2, -39.94);
+    const meshRefuerzo2 = uploadMesh(bRefuerzo2);
+
+    // --- PART 3: LATERAL DERECHO (470 x 900 x 29.7 mm, bisagra continua al Frontal) ---
+    // Pivot axis along Y at (x = +32.03, z = -0.78)
+    // At 90°: lx in [0, +2.97] (outer sheet at x = +35.00), ly in [2.05, 92.05], lz in [-46.22, 0] (z in [-47.00, -0.78])
     const bDerMov = createBuilder();
     const bDerHingeFixed = createBuilder();
     const bDerHingeMov = createBuilder();
-
-    addHollowVerticalTube(bDerFixed, 57.5, 60.0, -3.15, -0.65, 0.15, 99.85, 0.25);
+    const bDerFeet = createBuilder();
 
     const mapZY_Right = (u, v, w) => [w, v, u]; // u=lz, v=ly, w=lx
-    addMiteredRectFrame(bDerMov, -46.85, 0, 0, 100, T, 0, T, mapZY_Right);
-    addFourCornerGussets(bDerMov, -46.85, 0, 0, 100, T, 3.8, T * 0.5, 0.22, mapZY_Right);
+    addFlangedSheetPanel(bDerMov, -LAT_LEN, BODY_Y0, 0, BODY_Y1, 0.20, LAT_THICK, 2.97, 0.22, mapZY_Right);
 
-    // Top-back support saddle / stop bracket on inner (-X) face cradling Mesa at 90°
-    addBox(bDerMov, -2.6, 97.15, -46.85, 0.0, 97.5, -44.2);
-    addBox(bDerMov, -2.6, 97.15, -47.2, -0.7, 100.0, -46.85);
-
-    // 2 Vertical 5-knuckle butt hinges at y = 85 cm and y = 15 cm
+    // Continuous piano hinge (405 mm height, y in [26.80, 67.30], 15 knuckles + 3 rivets per leaf)
     const mapXZ_Y = (u, v, w) => [u, w, v];
-    [15, 85].forEach(hy => {
-      const hH = 8.5;
-      const segH = hH / 5;
-      // Fixed leaf on inner (-X) face of stationary spacer post (world coords)
-      addBox(bDerHingeFixed, 57.22, hy - hH / 2, -3.80, 57.5, hy + hH / 2, -0.85);
-      // Moving leaf on inner (-X) face of swinging post (local coords relative to pivot (57.5, 0, -3.80))
-      addBox(bDerHingeMov, -0.28, hy - hH / 2, -2.4, 0.0, hy + hH / 2, 0.0);
-      for (let k = 0; k < 5; k++) {
-        const yA = hy - hH / 2 + k * segH + 0.04;
-        const yB = hy - hH / 2 + (k + 1) * segH - 0.04;
-        if (k % 2 === 0) {
-          addCylinder(bDerHingeFixed, 57.5, -3.80, 0.36, yA, yB, 10, mapXZ_Y);
-        } else {
-          addCylinder(bDerHingeMov, 0, 0, 0.36, yA, yB, 10, mapXZ_Y);
-        }
+    const HINGE_Y0 = 26.80;
+    const HINGE_Y1 = 67.30;
+    const HINGE_N = 15;
+    const HINGE_SEG = (HINGE_Y1 - HINGE_Y0) / HINGE_N;
+
+    addBox(bDerHingeFixed, PIVOT_X - 1.60, HINGE_Y0, -0.18, PIVOT_X, HINGE_Y1, 0.00);
+    addBox(bDerHingeFixed, PIVOT_X - 0.18, HINGE_Y0, PIVOT_Z, PIVOT_X, HINGE_Y1, -0.18);
+    addBox(bDerHingeMov, -0.18, HINGE_Y0, -1.85, 0.00, HINGE_Y1, 0.00);
+
+    for (let k = 0; k < HINGE_N; k++) {
+      const yA = HINGE_Y0 + k * HINGE_SEG + 0.04;
+      const yB = HINGE_Y0 + (k + 1) * HINGE_SEG - 0.04;
+      if (k % 2 === 0) {
+        addCylinder(bDerHingeFixed, PIVOT_X, PIVOT_Z, 0.35, yA, yB, 10, mapXZ_Y);
+      } else {
+        addCylinder(bDerHingeMov, 0, 0, 0.35, yA, yB, 10, mapXZ_Y);
       }
+    }
+    [27.05, 47.05, 67.05].forEach(ry => {
+      addCylinder(bDerHingeFixed, PIVOT_X - 0.80, ry, 0.22, -0.28, -0.18, 8, mapXY);
+      addCylinder(bDerHingeMov, -1.00, ry, 0.22, -0.28, -0.18, 8, mapZY_Right);
     });
 
-    const meshDerFixed = uploadMesh(bDerFixed);
+    // 2 Leveling feet (APOYO AL PISO) under Lateral Derecho
+    addLevelingFoot(bDerFeet, 1.485, -4.28);
+    addLevelingFoot(bDerFeet, 1.485, -41.28);
+
     const meshDerMov = uploadMesh(bDerMov);
     const meshDerHingeFixed = uploadMesh(bDerHingeFixed);
     const meshDerHingeMov = uploadMesh(bDerHingeMov);
+    const meshDerFeet = uploadMesh(bDerFeet);
 
-    // --- PART 4: LATERAL IZQUIERDO (100 cm alto x 50 cm ancho) ---
-    // Exact mirror across X = 0!
-    // Stationary vertical spacer tube behind Frontal's left post:
-    //   x in [-60.0, -57.5], y in [0.15, 99.85], z in [-3.15, -0.65]
-    // Pivot axis along Y at (x = -57.5, z = -3.80)
-    // Swinging frame in local coords at 90°:
-    //   lx in [-2.5, 0], ly in [0, 100.0], lz in [-46.85, 0]
-    const bIzqFixed = createBuilder();
+    // --- PART 4: LATERAL IZQUIERDO (470 x 900 x 29.7 mm, bisagra continua al Frontal) ---
+    // Exact mirror across X = 0, pivot axis along Y at (x = -32.03, z = -0.78)
     const bIzqMov = createBuilder();
     const bIzqHingeFixed = createBuilder();
     const bIzqHingeMov = createBuilder();
+    const bIzqFeet = createBuilder();
 
-    addHollowVerticalTube(bIzqFixed, -60.0, -57.5, -3.15, -0.65, 0.15, 99.85, 0.25);
+    const mapZY_Left = (u, v, w) => [-w, v, u]; // u=lz, v=ly, w=flange depth into -X
+    addFlangedSheetPanel(bIzqMov, -LAT_LEN, BODY_Y0, 0, BODY_Y1, 0.20, LAT_THICK, 2.97, 0.22, mapZY_Left);
 
-    addMiteredRectFrame(bIzqMov, -46.85, 0, 0, 100, T, -T, 0, mapZY_Right);
-    addFourCornerGussets(bIzqMov, -46.85, 0, 0, 100, T, 3.8, -T * 0.5, 0.22, mapZY_Right);
+    addBox(bIzqHingeFixed, -PIVOT_X, HINGE_Y0, -0.18, -PIVOT_X + 1.60, HINGE_Y1, 0.00);
+    addBox(bIzqHingeFixed, -PIVOT_X, HINGE_Y0, PIVOT_Z, -PIVOT_X + 0.18, HINGE_Y1, -0.18);
+    addBox(bIzqHingeMov, 0.00, HINGE_Y0, -1.85, 0.18, HINGE_Y1, 0.00);
 
-    // Top-back support saddle / stop bracket on inner (+X) face cradling Mesa at 90°
-    addBox(bIzqMov, 0.0, 97.15, -46.85, 2.6, 97.5, -44.2);
-    addBox(bIzqMov, 0.7, 97.15, -47.2, 2.6, 100.0, -46.85);
-
-    // 2 Vertical 5-knuckle butt hinges at y = 85 cm and y = 15 cm
-    [15, 85].forEach(hy => {
-      const hH = 8.5;
-      const segH = hH / 5;
-      // Fixed leaf on inner (+X) face of stationary spacer post (world coords)
-      addBox(bIzqHingeFixed, -57.5, hy - hH / 2, -3.80, -57.22, hy + hH / 2, -0.85);
-      // Moving leaf on inner (+X) face of swinging post (local coords relative to pivot (-57.5, 0, -3.80))
-      addBox(bIzqHingeMov, 0.0, hy - hH / 2, -2.4, 0.28, hy + hH / 2, 0.0);
-      for (let k = 0; k < 5; k++) {
-        const yA = hy - hH / 2 + k * segH + 0.04;
-        const yB = hy - hH / 2 + (k + 1) * segH - 0.04;
-        if (k % 2 === 0) {
-          addCylinder(bIzqHingeFixed, -57.5, -3.80, 0.36, yA, yB, 10, mapXZ_Y);
-        } else {
-          addCylinder(bIzqHingeMov, 0, 0, 0.36, yA, yB, 10, mapXZ_Y);
-        }
+    for (let k = 0; k < HINGE_N; k++) {
+      const yA = HINGE_Y0 + k * HINGE_SEG + 0.04;
+      const yB = HINGE_Y0 + (k + 1) * HINGE_SEG - 0.04;
+      if (k % 2 === 0) {
+        addCylinder(bIzqHingeFixed, -PIVOT_X, PIVOT_Z, 0.35, yA, yB, 10, mapXZ_Y);
+      } else {
+        addCylinder(bIzqHingeMov, 0, 0, 0.35, yA, yB, 10, mapXZ_Y);
       }
+    }
+    [27.05, 47.05, 67.05].forEach(ry => {
+      addCylinder(bIzqHingeFixed, -PIVOT_X + 0.80, ry, 0.22, -0.28, -0.18, 8, mapXY);
+      addCylinder(bIzqHingeMov, -1.00, ry, 0.22, 0.18, 0.28, 8, mapZY_Right);
     });
 
-    const meshIzqFixed = uploadMesh(bIzqFixed);
+    // 2 Leveling feet (APOYO AL PISO) under Lateral Izquierdo
+    addLevelingFoot(bIzqFeet, -1.485, -4.28);
+    addLevelingFoot(bIzqFeet, -1.485, -41.28);
+
     const meshIzqMov = uploadMesh(bIzqMov);
     const meshIzqHingeFixed = uploadMesh(bIzqHingeFixed);
     const meshIzqHingeMov = uploadMesh(bIzqHingeMov);
+    const meshIzqFeet = uploadMesh(bIzqFeet);
 
     // --- SUBTLE STUDIO FLOOR GRID ---
     const gridVerts = [];
-    for (let g = -100; g <= 100; g += 20) {
-      gridVerts.push(g, -0.08, -95, g, -0.08, 45);
+    for (let g = -80; g <= 80; g += 20) {
+      gridVerts.push(g, -0.04, -75, g, -0.04, 35);
     }
-    for (let gz = -95; gz <= 45; gz += 20) {
-      gridVerts.push(-100, -0.08, gz, 100, -0.08, gz);
+    for (let gz = -75; gz <= 35; gz += 20) {
+      gridVerts.push(-80, -0.04, gz, 80, -0.04, gz);
     }
     const vboGrid = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, vboGrid);
@@ -1330,33 +1377,38 @@
     // 6. STATE, COLORS & ORBIT / TOUCH CAMERA
     // =========================================================================
     const state = {
-      visible: { frontal: true, mesa: true, der: true, izq: true },
-      angles: { mesa: 90, der: 90, izq: 90 },
+      visible: { frontal: true, mesa: true, refuerzos: true, der: true, izq: true, apoyos: true },
+      explodeMesa: 0,
+      angles: { der: 90, izq: 90 },
       colorByPart: false
     };
 
     const PALETTE_STEEL = {
-      frontal: [0.55, 0.60, 0.68],
-      mesa:    [0.57, 0.62, 0.70],
-      der:     [0.54, 0.59, 0.67],
-      izq:     [0.54, 0.59, 0.67],
-      hinge:   [0.21, 0.24, 0.29]
+      frontal:   [0.55, 0.60, 0.68],
+      mesa:      [0.57, 0.62, 0.70],
+      refuerzos: [0.46, 0.51, 0.59],
+      der:       [0.54, 0.59, 0.67],
+      izq:       [0.54, 0.59, 0.67],
+      apoyos:    [0.24, 0.27, 0.33],
+      hinge:     [0.21, 0.24, 0.29]
     };
 
     const PALETTE_PARTS = {
-      frontal: [0.33, 0.58, 0.90],
-      mesa:    [0.90, 0.60, 0.16],
-      der:     [0.18, 0.74, 0.53],
-      izq:     [0.68, 0.44, 0.92],
-      hinge:   [0.20, 0.22, 0.27]
+      frontal:   [0.33, 0.58, 0.90],
+      mesa:      [0.90, 0.60, 0.16],
+      refuerzos: [0.95, 0.45, 0.24],
+      der:       [0.18, 0.74, 0.53],
+      izq:       [0.68, 0.44, 0.92],
+      apoyos:    [0.52, 0.60, 0.72],
+      hinge:     [0.20, 0.22, 0.27]
     };
 
-    // Initial isometric view matching the reference CAD screenshots
+    // Initial isometric view matching the reference CAD proportions
     const INITIAL_CAM = {
       yaw: 0.54,       // ~31° front-right isometric
-      pitch: 0.46,     // ~26.4° elevation to show the table grid clearly
-      dist: 240,
-      target: [0, 47, -18]
+      pitch: 0.40,     // elevation showing top sheet and exploded stack cleanly
+      dist: 210,
+      target: [0, 47, -21]
     };
 
     const cam = {
@@ -1413,7 +1465,7 @@
     canvas.addEventListener("wheel", e => {
       e.preventDefault();
       const factor = Math.exp(e.deltaY * 0.0011);
-      cam.distGoal = Math.max(65, Math.min(520, cam.distGoal * factor));
+      cam.distGoal = Math.max(50, Math.min(460, cam.distGoal * factor));
     }, { passive: false });
 
     // Mobile Touch Support (1-finger 3D rotation, 2-finger pinch zoom & pan)
@@ -1435,7 +1487,7 @@
       } else if (cur.length >= 2 && prevTouches.length >= 2) {
         const dPrev = Math.hypot(prevTouches[1].x - prevTouches[0].x, prevTouches[1].y - prevTouches[0].y) || 1;
         const dCur  = Math.hypot(cur[1].x - cur[0].x, cur[1].y - cur[0].y) || 1;
-        cam.distGoal = Math.max(65, Math.min(520, cam.distGoal * (dPrev / dCur)));
+        cam.distGoal = Math.max(50, Math.min(460, cam.distGoal * (dPrev / dCur)));
 
         const mxPrev = (prevTouches[0].x + prevTouches[1].x) * 0.5;
         const myPrev = (prevTouches[0].y + prevTouches[1].y) * 0.5;
@@ -1469,12 +1521,16 @@
     const ui = {
       chkFrontal: document.getElementById("chkFrontal"),
       chkMesa: document.getElementById("chkMesa"),
+      chkRefuerzos: document.getElementById("chkRefuerzos"),
       chkDer: document.getElementById("chkDer"),
       chkIzq: document.getElementById("chkIzq"),
+      chkApoyos: document.getElementById("chkApoyos"),
       lblFrontal: document.getElementById("lblPartFrontal"),
       lblMesa: document.getElementById("lblPartMesa"),
+      lblRefuerzos: document.getElementById("lblPartRefuerzos"),
       lblDer: document.getElementById("lblPartDer"),
       lblIzq: document.getElementById("lblPartIzq"),
+      lblApoyos: document.getElementById("lblPartApoyos"),
       btnToggleAll: document.getElementById("btnToggleAllParts"),
 
       sldMesa: document.getElementById("sldMesa"),
@@ -1500,6 +1556,63 @@
       mobileToggleLabel: document.getElementById("mobileToggleLabel")
     };
 
+    // 2D SAT collision prevention between right and left laterals in XZ when folding
+    function getLateralPolyXZ(pivotX, lxMin, lxMax, lzMin, lzMax, gamma) {
+      const c = Math.cos(gamma), s = Math.sin(gamma);
+      const corners = [[lxMin, lzMin], [lxMax, lzMin], [lxMax, lzMax], [lxMin, lzMax]];
+      return corners.map(([lx, lz]) => [pivotX + c * lx + s * lz, PIVOT_Z - s * lx + c * lz]);
+    }
+
+    function polygonsOverlap2D(polyA, polyB) {
+      const polys = [polyA, polyB];
+      for (let p = 0; p < 2; p++) {
+        const poly = polys[p];
+        for (let i = 0; i < 4; i++) {
+          const j = (i + 1) & 3;
+          const ax = -(poly[j][1] - poly[i][1]);
+          const az = poly[j][0] - poly[i][0];
+          let minA = Infinity, maxA = -Infinity;
+          let minB = Infinity, maxB = -Infinity;
+          for (let k = 0; k < 4; k++) {
+            const pA = polyA[k][0] * ax + polyA[k][1] * az;
+            const pB = polyB[k][0] * ax + polyB[k][1] * az;
+            if (pA < minA) minA = pA;
+            if (pA > maxA) maxA = pA;
+            if (pB < minB) minB = pB;
+            if (pB > maxB) maxB = pB;
+          }
+          if (maxA < minB || maxB < minA) return false;
+        }
+      }
+      return true;
+    }
+
+    function lateralsOverlapXZ(degDer, degIzq) {
+      const pad = 0.03; // 0.06 cm total clearance
+      const gammaDer = ((90 - degDer) * Math.PI) / 180;
+      const gammaIzq = ((degIzq - 90) * Math.PI) / 180;
+      const polyDer = getLateralPolyXZ(PIVOT_X, -pad, LAT_THICK + pad, -LAT_LEN - pad, pad, gammaDer);
+      const polyIzq = getLateralPolyXZ(-PIVOT_X, -LAT_THICK - pad, pad, -LAT_LEN - pad, pad, gammaIzq);
+      return polygonsOverlap2D(polyDer, polyIzq);
+    }
+
+    function resolveNonOverlappingAngle(movedKey, targetDeg, otherDeg) {
+      const overlaps = ang => movedKey === "der"
+        ? lateralsOverlapXZ(ang, otherDeg)
+        : lateralsOverlapXZ(otherDeg, ang);
+      if (!overlaps(targetDeg)) return targetDeg;
+      let lo = targetDeg;
+      let hi = ANGLE_MAX;
+      for (let it = 0; it < 16; it++) {
+        const mid = 0.5 * (lo + hi);
+        if (overlaps(mid)) lo = mid;
+        else hi = mid;
+      }
+      return hi;
+    }
+
+    const FOLD_STACK_DEG = resolveNonOverlappingAngle("izq", 0, 0);
+
     function formatStatus(deg, fem) {
       const rounded = Math.round(deg);
       if (Math.abs(deg - 90) < 0.15) return "90° · Normal";
@@ -1509,14 +1622,18 @@
     }
 
     function updatePresetHighlight() {
-      const m = state.angles.mesa, d = state.angles.der, i = state.angles.izq;
-      const allMin  = m < 0.3 && d < 0.3 && i < 0.3;
-      const allNorm = Math.abs(m - 90) < 0.2 && Math.abs(d - 90) < 0.2 && Math.abs(i - 90) < 0.2;
-      const allMax  = m > ANGLE_MAX - 0.3 && d > ANGLE_MAX - 0.3 && i > ANGLE_MAX - 0.3;
+      const m = state.explodeMesa, d = state.angles.der, i = state.angles.izq;
+      const isMin  = m > 99.5 && (
+        (d < 0.3 && Math.abs(i - FOLD_STACK_DEG) < 0.4) ||
+        (i < 0.3 && Math.abs(d - FOLD_STACK_DEG) < 0.4) ||
+        (d < 0.3 && i < 0.3)
+      );
+      const isNorm = m < 0.5  && Math.abs(d - 90) < 0.2 && Math.abs(i - 90) < 0.2;
+      const isMax  = m > 99.5 && d > ANGLE_MAX - 0.3 && i > ANGLE_MAX - 0.3;
 
-      ui.presetMin.classList.toggle("active-preset", allMin);
-      ui.presetNorm.classList.toggle("active-preset", allNorm);
-      ui.presetMax.classList.toggle("active-preset", allMax);
+      ui.presetMin.classList.toggle("active-preset", isMin);
+      ui.presetNorm.classList.toggle("active-preset", isNorm);
+      ui.presetMax.classList.toggle("active-preset", isMax);
     }
 
     let animFramePreset = null;
@@ -1539,10 +1656,34 @@
       const val  = key === "mesa" ? ui.valMesa  : (key === "der" ? ui.valDer  : ui.valIzq);
       const card = key === "mesa" ? ui.cardMesa : (key === "der" ? ui.cardDer : ui.cardIzq);
 
+      if (key === "mesa") {
+        const clamped = Math.max(0, Math.min(1000, Math.round(raw)));
+        if (Number(sld.value) !== clamped) {
+          sld.value = String(clamped);
+        }
+        const pct = Math.round(clamped / 10);
+        state.explodeMesa = pct;
+        fill.style.width = `${clamped / 10}%`;
+        val.textContent = pct === 0 ? "0% · Armada" : (pct === 100 ? "100% · Separada" : `${pct}% · Explosionado`);
+        card.classList.toggle("at-stop", pct === 0);
+        updatePresetHighlight();
+        return;
+      }
+
       // If keyboard arrow keys were used from the 90° stop, step cleanly past the detent band
       if (fromInput && !pointerDraggingSlider && card.classList.contains("at-stop")) {
         if (raw < RAW_STOP_CENTER && raw >= RAW_STOP_LOW) raw = RAW_STOP_LOW - 6;
         else if (raw > RAW_STOP_CENTER && raw <= RAW_STOP_HIGH) raw = RAW_STOP_HIGH + 6;
+      }
+
+      let deg = rawToAngle(raw);
+      if (state.visible.der && state.visible.izq) {
+        const otherKey = key === "der" ? "izq" : "der";
+        const safeDeg = resolveNonOverlappingAngle(key, deg, state.angles[otherKey]);
+        if (safeDeg > deg + 1e-4) {
+          deg = safeDeg;
+          raw = angleToRaw(deg);
+        }
       }
 
       const inStopZone = raw >= RAW_STOP_LOW && raw <= RAW_STOP_HIGH;
@@ -1554,11 +1695,11 @@
         sld.value = String(effectiveRaw);
       }
 
-      const deg = rawToAngle(raw);
-      state.angles[key] = deg;
+      const finalDeg = inStopZone ? ANGLE_NORM : deg;
+      state.angles[key] = finalDeg;
 
       fill.style.width = `${(effectiveRaw / 1000) * 100}%`;
-      val.textContent = formatStatus(deg, key === "mesa");
+      val.textContent = formatStatus(finalDeg, false);
       card.classList.toggle("at-stop", inStopZone);
 
       if (fromInput && inStopZone && !wasAtStop && navigator.vibrate) {
@@ -1579,33 +1720,35 @@
       });
     });
 
-    // Clickable labels under sliders (Cerrada / 90° Normal / Máx)
+    // Clickable labels under sliders
     document.querySelectorAll("[data-jump]").forEach(el => {
       el.addEventListener("click", () => {
         cancelPresetAnim();
         const [key, target] = el.getAttribute("data-jump").split(":");
-        const raw = target === "min" ? 0 : (target === "norm" ? RAW_STOP_CENTER : 1000);
+        const raw = target === "min" ? 0 : (target === "norm" ? (key === "mesa" ? 500 : RAW_STOP_CENTER) : 1000);
         syncSingleSliderUI(key, raw, false);
       });
     });
 
     // Smooth animated transition when clicking global preset buttons
-    function animateToAngles(goalMesa, goalDer, goalIzq) {
+    function animateToAngles(goalExplode, goalDer, goalIzq) {
       cancelPresetAnim();
-      const start = { ...state.angles };
+      const startExplode = state.explodeMesa;
+      const startDer = state.angles.der;
+      const startIzq = state.angles.izq;
       const t0 = performance.now();
       const dur = 380;
 
       function step(now) {
         const p = Math.min(1, (now - t0) / dur);
         const ease = 1 - Math.pow(1 - p, 3);
-        const curM = start.mesa + (goalMesa - start.mesa) * ease;
-        const curD = start.der  + (goalDer  - start.der)  * ease;
-        const curI = start.izq  + (goalIzq  - start.izq)  * ease;
+        const curM = startExplode + (goalExplode - startExplode) * ease;
+        const curD = startDer     + (goalDer     - startDer)     * ease;
+        const curI = startIzq     + (goalIzq     - startIzq)     * ease;
 
-        syncSingleSliderUI("mesa", p === 1 ? angleToRaw(goalMesa) : angleToRaw(curM), false);
-        syncSingleSliderUI("der",  p === 1 ? angleToRaw(goalDer)  : angleToRaw(curD), false);
-        syncSingleSliderUI("izq",  p === 1 ? angleToRaw(goalIzq)  : angleToRaw(curI), false);
+        syncSingleSliderUI("mesa", p === 1 ? goalExplode * 10 : curM * 10, false);
+        syncSingleSliderUI("der",  p === 1 ? angleToRaw(goalDer) : angleToRaw(curD), false);
+        syncSingleSliderUI("izq",  p === 1 ? angleToRaw(goalIzq) : angleToRaw(curI), false);
 
         if (p < 1) {
           animFramePreset = requestAnimationFrame(step);
@@ -1616,37 +1759,54 @@
       animFramePreset = requestAnimationFrame(step);
     }
 
-    ui.presetMin.addEventListener("click",  () => animateToAngles(0, 0, 0));
-    ui.presetNorm.addEventListener("click", () => animateToAngles(90, 90, 90));
-    ui.presetMax.addEventListener("click",  () => animateToAngles(ANGLE_MAX, ANGLE_MAX, ANGLE_MAX));
+    ui.presetMin.addEventListener("click",  () => {
+      if (state.angles.izq < state.angles.der) {
+        animateToAngles(100, FOLD_STACK_DEG, 0);
+      } else {
+        animateToAngles(100, 0, FOLD_STACK_DEG);
+      }
+    });
+    ui.presetNorm.addEventListener("click", () => animateToAngles(0, 90, 90));
+    ui.presetMax.addEventListener("click",  () => animateToAngles(100, ANGLE_MAX, ANGLE_MAX));
 
     // Visibility checkboxes
     function syncVisibilityUI() {
-      state.visible.frontal = ui.chkFrontal.checked;
-      state.visible.mesa    = ui.chkMesa.checked;
-      state.visible.der     = ui.chkDer.checked;
-      state.visible.izq     = ui.chkIzq.checked;
+      state.visible.frontal   = ui.chkFrontal.checked;
+      state.visible.mesa      = ui.chkMesa.checked;
+      state.visible.refuerzos = ui.chkRefuerzos.checked;
+      state.visible.der       = ui.chkDer.checked;
+      state.visible.izq       = ui.chkIzq.checked;
+      state.visible.apoyos    = ui.chkApoyos.checked;
 
       ui.lblFrontal.classList.toggle("off", !state.visible.frontal);
       ui.lblMesa.classList.toggle("off", !state.visible.mesa);
+      ui.lblRefuerzos.classList.toggle("off", !state.visible.refuerzos);
       ui.lblDer.classList.toggle("off", !state.visible.der);
       ui.lblIzq.classList.toggle("off", !state.visible.izq);
+      ui.lblApoyos.classList.toggle("off", !state.visible.apoyos);
 
-      const allChecked = state.visible.frontal && state.visible.mesa && state.visible.der && state.visible.izq;
+      if (state.visible.der && state.visible.izq && lateralsOverlapXZ(state.angles.der, state.angles.izq)) {
+        const safeIzq = resolveNonOverlappingAngle("izq", state.angles.izq, state.angles.der);
+        syncSingleSliderUI("izq", angleToRaw(safeIzq), false);
+      }
+
+      const allChecked = state.visible.frontal && state.visible.mesa && state.visible.refuerzos && state.visible.der && state.visible.izq && state.visible.apoyos;
       ui.btnToggleAll.textContent = allChecked ? "Ocultar todas" : "Mostrar todas";
     }
 
-    [ui.chkFrontal, ui.chkMesa, ui.chkDer, ui.chkIzq].forEach(chk => {
+    [ui.chkFrontal, ui.chkMesa, ui.chkRefuerzos, ui.chkDer, ui.chkIzq, ui.chkApoyos].forEach(chk => {
       chk.addEventListener("change", syncVisibilityUI);
     });
 
     ui.btnToggleAll.addEventListener("click", () => {
-      const allChecked = ui.chkFrontal.checked && ui.chkMesa.checked && ui.chkDer.checked && ui.chkIzq.checked;
+      const allChecked = ui.chkFrontal.checked && ui.chkMesa.checked && ui.chkRefuerzos.checked && ui.chkDer.checked && ui.chkIzq.checked && ui.chkApoyos.checked;
       const next = !allChecked;
       ui.chkFrontal.checked = next;
       ui.chkMesa.checked = next;
+      ui.chkRefuerzos.checked = next;
       ui.chkDer.checked = next;
       ui.chkIzq.checked = next;
+      ui.chkApoyos.checked = next;
       syncVisibilityUI();
     });
 
@@ -1688,8 +1848,8 @@
 
     function syncSwatches() {
       const cssColors = state.colorByPart
-        ? { frontal: "#60a5fa", mesa: "#f59e0b", der: "#34d399", izq: "#c084fc" }
-        : { frontal: "#8b97ab", mesa: "#8b97ab", der: "#8b97ab", izq: "#8b97ab" };
+        ? { frontal: "#60a5fa", mesa: "#f59e0b", refuerzos: "#fb923c", der: "#34d399", izq: "#c084fc", apoyos: "#94a3b8" }
+        : { frontal: "#8b97ab", mesa: "#8b97ab", refuerzos: "#748296", der: "#8b97ab", izq: "#8b97ab", apoyos: "#3d4554" };
       document.querySelectorAll("[data-swatch]").forEach(el => {
         const k = el.getAttribute("data-swatch");
         el.style.background = cssColors[k] || "#8b97ab";
@@ -1703,8 +1863,8 @@
       setTimeout(resizeCanvas, 260);
     });
 
-    // Initialize UI
-    syncSingleSliderUI("mesa", RAW_STOP_CENTER, false);
+    // Initialize UI (Normal / Armado: 0% exploded, 90° laterals)
+    syncSingleSliderUI("mesa", 0, false);
     syncSingleSliderUI("der",  RAW_STOP_CENTER, false);
     syncSingleSliderUI("izq",  RAW_STOP_CENTER, false);
     syncVisibilityUI();
@@ -1798,9 +1958,9 @@
       ];
 
       const aspect = canvas.width / Math.max(1, canvas.height);
-      // Automatically widen FOV slightly in narrow portrait phones so the 120cm width fits comfortably
+      // Automatically widen FOV slightly in narrow portrait phones so the 70cm width fits comfortably
       const fovDeg = aspect < 0.85 ? 50 : 40;
-      const proj = mat4Perspective((fovDeg * Math.PI) / 180, aspect, 4.0, 1500.0);
+      const proj = mat4Perspective((fovDeg * Math.PI) / 180, aspect, 10.0, 900.0);
       const view = mat4LookAt(eye, cam.target, [0, 1, 0]);
       const viewProj = mat4Multiply(proj, view);
 
@@ -1821,33 +1981,43 @@
         drawPartMesh(meshFrontal, identityMat, viewProj, eye, pal.frontal, 1.0);
       }
 
-      // 2. MESA (Pivot along X at y = 97.5, z = -0.65)
+      // 2. MESA Y REFUERZOS REMOVIBLES (Explosionado vertical, sin bisagras)
+      const tExp = state.explodeMesa / 100;
+      const dyMesa = tExp * 30.0;
+      const dyRef1 = tExp * 11.0;
+      const dyRef2 = tExp * 18.5;
+
       if (state.visible.mesa) {
-        const beta = ((state.angles.mesa - 90) * Math.PI) / 180;
-        const matMesa = mat4Multiply(mat4Translate(0, 97.5, -0.65), mat4RotateX(beta));
-        drawPartMesh(meshMesa, matMesa, viewProj, eye, pal.mesa, 1.0);
-        drawPartMesh(meshMesaHingeMov, matMesa, viewProj, eye, pal.hinge, 0.6);
-        drawPartMesh(meshMesaHingeFixed, identityMat, viewProj, eye, pal.hinge, 0.6);
+        drawPartMesh(meshMesa, mat4Translate(0, BODY_Y1 + dyMesa, 0), viewProj, eye, pal.mesa, 1.0);
       }
 
-      // 3. LATERAL DERECHO (Pivot along Y at x = +57.5, z = -3.80)
+      if (state.visible.refuerzos) {
+        drawPartMesh(meshRefuerzo1, mat4Translate(0, dyRef1, 0), viewProj, eye, pal.refuerzos, 0.95);
+        drawPartMesh(meshRefuerzo2, mat4Translate(0, dyRef2, 0), viewProj, eye, pal.refuerzos, 0.95);
+      }
+
+      // 3. LATERAL DERECHO (Pivot along Y at x = +32.03, z = -0.78)
       if (state.visible.der) {
         const gammaDer = ((90 - state.angles.der) * Math.PI) / 180;
-        const matDer = mat4Multiply(mat4Translate(57.5, 0, -3.80), mat4RotateY(gammaDer));
-        drawPartMesh(meshDerFixed, identityMat, viewProj, eye, pal.der, 1.0);
+        const matDer = mat4Multiply(mat4Translate(PIVOT_X, 0, PIVOT_Z), mat4RotateY(gammaDer));
         drawPartMesh(meshDerMov, matDer, viewProj, eye, pal.der, 1.0);
         drawPartMesh(meshDerHingeFixed, identityMat, viewProj, eye, pal.hinge, 0.6);
         drawPartMesh(meshDerHingeMov, matDer, viewProj, eye, pal.hinge, 0.6);
+        if (state.visible.apoyos) {
+          drawPartMesh(meshDerFeet, matDer, viewProj, eye, pal.apoyos, 0.7);
+        }
       }
 
-      // 4. LATERAL IZQUIERDO (Pivot along Y at x = -57.5, z = -3.80)
+      // 4. LATERAL IZQUIERDO (Pivot along Y at x = -32.03, z = -0.78)
       if (state.visible.izq) {
         const gammaIzq = ((state.angles.izq - 90) * Math.PI) / 180;
-        const matIzq = mat4Multiply(mat4Translate(-57.5, 0, -3.80), mat4RotateY(gammaIzq));
-        drawPartMesh(meshIzqFixed, identityMat, viewProj, eye, pal.izq, 1.0);
+        const matIzq = mat4Multiply(mat4Translate(-PIVOT_X, 0, PIVOT_Z), mat4RotateY(gammaIzq));
         drawPartMesh(meshIzqMov, matIzq, viewProj, eye, pal.izq, 1.0);
         drawPartMesh(meshIzqHingeFixed, identityMat, viewProj, eye, pal.hinge, 0.6);
         drawPartMesh(meshIzqHingeMov, matIzq, viewProj, eye, pal.hinge, 0.6);
+        if (state.visible.apoyos) {
+          drawPartMesh(meshIzqFeet, matIzq, viewProj, eye, pal.apoyos, 0.7);
+        }
       }
 
       requestAnimationFrame(renderFrame);
